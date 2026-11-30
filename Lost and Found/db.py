@@ -17,7 +17,10 @@ import sqlite3
 from datetime import date, timedelta
 from typing import Iterator
 
-DEFAULT_DB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "lost_and_found.db")
+DEFAULT_DB_PATH = os.environ.get(
+    "LF_DB_PATH",
+    os.path.join(os.path.dirname(os.path.abspath(__file__)), "lost_and_found.db"),
+)
 
 SCHEMA_SQL = """
 PRAGMA foreign_keys = ON;

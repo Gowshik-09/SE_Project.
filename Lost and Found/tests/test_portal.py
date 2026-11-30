@@ -249,6 +249,26 @@ class TestPortalEndToEnd(unittest.TestCase):
         wallet = next(i for i in items_res["items"] if i["id"] == 7)
         self.assertEqual(wallet["status"], "open")
 
+    def test_uptimerobot_head_and_health_endpoints(self) -> None:
+        import http.client
+        import wsgi
+
+        self.assertTrue(callable(wsgi.app))
+
+        for path in ("/", "/health", "/healthz", "/api/health"):
+            conn = http.client.HTTPConnection("127.0.0.1", self.port)
+            conn.request("HEAD", path)
+            resp = conn.getresponse()
+            body = resp.read()
+            conn.close()
+            self.assertEqual(resp.status, 200, f"HEAD {path} should return 200")
+            self.assertEqual(body, b"", f"HEAD {path} should return empty body")
+
+        client = self._new_client()
+        status, data = client("GET", "/health")
+        self.assertEqual(status, 200)
+        self.assertEqual(data["status"], "ok")
+
 
 if __name__ == "__main__":
     unittest.main()
