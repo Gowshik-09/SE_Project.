@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost &amp; Found Portal • Simple Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <!-- View 1: Minimalist Welcome Guide (matches clean landing aesthetic) -->
+  <div id="welcomeView" class="welcome-wrapper page-fade-in">
+    <div class="tag-badge">Simple • Step-by-Step Portal</div>
+
+    <h1>Lost &amp; Found Portal</h1>
+
+    <p class="subtitle">
+      Report lost or found campus items, let the system match pairs automatically, submit an ownership claim, and verify returns cleanly.
+    </p>
+
+    <div class="steps-card">
+      <div class="steps-title">How It Works</div>
+
+      <div class="step-row">
+        <div class="step-number">1</div>
+        <div class="step-content">
+          <h3>Report an Item</h3>
+          <p>Submit a Lost or Found report with location, date, and an optional hidden verification clue.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-number">2</div>
+        <div class="step-content">
+          <h3>Match Automatically</h3>
+          <p>The portal compares Lost and Found reports and suggests likely pairs with a match score.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-number">3</div>
+        <div class="step-content">
+          <h3>Submit a Claim</h3>
+          <p>Owners claim a found item by describing proof details only the real owner would know.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-number">4</div>
+        <div class="step-content">
+          <h3>Verify &amp; Return</h3>
+          <p>The officer compares the proof against the hidden clue and approves the return.</p>
+        </div>
+      </div>
+    </div>
+
+    <button type="button" id="enterPortalBtn" class="start-btn">
+      Open Portal &rarr;
+    </button>
+
+    <div class="footer-note">
+      Clean &bull; Minimal &bull; Easy to Use
+    </div>
+  </div>
+
+  <!-- View 2: Clean Workspace -->
+  <div id="appView" class="container hidden">
+    <header class="page-nav">
+      <button type="button" id="backHomeBtn" class="nav-btn">&larr; Home</button>
+      <div class="nav-right">
+        <div id="userStatusBox" class="user-status-box"></div>
+        <button type="button" id="resetDemoBtn" class="nav-btn" title="Restore initial sample items">Reset Demo</button>
+      </div>
+    </header>
+
+    <div class="page-title-group">
+      <h1>Lost &amp; Found Portal</h1>
+      <p>Report items, review matches, submit claims, and verify returns.</p>
+    </div>
+
+    <!-- Simple 4-Tab Bar -->
+    <nav class="tabs-bar" aria-label="Portal sections">
+      <button type="button" class="tab-btn active" data-tab="browse">Browse Items</button>
+      <button type="button" class="tab-btn" data-tab="report">+ Report Item</button>
+      <button type="button" class="tab-btn" data-tab="matches">
+        Matches <span id="badgeMatches" class="tab-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="claims">
+        Claims &amp; Verify <span id="badgeClaims" class="tab-count">0</span>
+      </button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: Browse -->
+      <section id="tab-browse" class="tab-panel active">
+        <div class="filter-bar">
+          <div class="chip-group" id="typeFilter">
+            <button type="button" class="chip active" data-type="">All</button>
+            <button type="button" class="chip" data-type="lost">Lost</button>
+            <button type="button" class="chip" data-type="found">Found</button>
+          </div>
+          <div class="filter-inputs">
+            <select id="categoryFilter" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Wallet & ID">Wallet &amp; ID</option>
+              <option value="Personal">Personal</option>
+              <option value="Accessories">Accessories</option>
+              <option value="Books & Notes">Books &amp; Notes</option>
+              <option value="Keys">Keys</option>
+            </select>
+            <select id="statusFilter" aria-label="Filter by status">
+              <option value="all">All Statuses</option>
+              <option value="open">Open</option>
+              <option value="matched">Matched</option>
+              <option value="claimed">Claimed</option>
+              <option value="returned">Returned</option>
+            </select>
+            <input id="searchInput" type="search" placeholder="Search item or location..." />
+          </div>
+        </div>
+
+        <div id="itemsGrid" class="stack-list"></div>
+      </section>
+
+      <!-- TAB 2: Report -->
+      <section id="tab-report" class="tab-panel">
+        <div class="panel-card">
+          <div class="panel-head">
+            <h2>Report a Lost or Found Item</h2>
+            <p>Matching pairs are detected automatically as soon as you submit.</p>
+          </div>
+          <div id="reportAuthNotice" class="notice-box hidden">
+            <span>Sign in first to submit a report (1-click demo accounts are available).</span>
+            <button type="button" class="btn-primary btn-sm" id="reportSignInBtn">Sign In</button>
+          </div>
+          <form id="reportForm" class="form-stack">
+            <div class="form-row">
+              <label>Report Type
+                <select id="repType" required>
+                  <option value="lost">Lost (I lost something)</option>
+                  <option value="found">Found (I found something)</option>
+                </select>
+              </label>
+              <label>Category
+                <select id="repCategory" required>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Wallet & ID">Wallet &amp; ID</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Accessories">Accessories</option>
+                  <option value="Books & Notes">Books &amp; Notes</option>
+                  <option value="Keys">Keys</option>
+                </select>
+              </label>
+            </div>
+            <label>Item Name
+              <input type="text" id="repTitle" required placeholder="e.g., Blue Casio Scientific Calculator" />
+            </label>
+            <div class="form-row">
+              <label>Location
+                <input type="text" id="repLocation" required placeholder="e.g., Central Library" />
+              </label>
+              <label>Date
+                <input type="date" id="repDate" required />
+              </label>
+            </div>
+            <label>Description
+              <textarea id="repDescription" rows="3" required placeholder="Color, brand, model, or visible marks..."></textarea>
+            </label>
+            <label>Private Verification Clue <span class="hint">(optional — hidden on found items for verification)</span>
+              <input type="text" id="repSecret" placeholder="e.g., Initials inside cover, last 4 digits..." />
+            </label>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Submit Report</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: Matches -->
+      <section id="tab-matches" class="tab-panel">
+        <div class="section-row">
+          <div>
+            <h2>Suggested &amp; Confirmed Matches</h2>
+            <p class="subtext">Lost and Found reports paired by category, keywords, location, and date.</p>
+          </div>
+          <button type="button" id="openManualMatchBtn" class="btn-secondary btn-sm">+ Link Manually</button>
+        </div>
+        <div id="matchesList" class="stack-list"></div>
+      </section>
+
+      <!-- TAB 4: Claims & Verify -->
+      <section id="tab-claims" class="tab-panel">
+        <div class="section-row">
+          <div>
+            <h2>Claims &amp; Verification</h2>
+            <p class="subtext" id="claimsSubtitle">View submitted ownership claims and officer verification decisions.</p>
+          </div>
+        </div>
+        <div id="claimsList" class="stack-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      Campus Lost &amp; Found Portal &bull; Clean &amp; Simple Workflow
+    </footer>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box hidden" role="status" aria-live="polite"></div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="authModalTitle">Sign In</h3>
+        <button type="button" class="icon-close" data-close="authModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="demo-box">
+        <p class="demo-label">Quick Demo Accounts</p>
+        <div class="demo-btns">
+          <button type="button" class="chip demo-login-btn" data-email="ananya@campus.edu" data-pass="student123">Ananya (Student)</button>
+          <button type="button" class="chip demo-login-btn" data-email="rohan@campus.edu" data-pass="student123">Rohan (Finder)</button>
+          <button type="button" class="chip demo-login-btn" data-email="admin@campus.edu" data-pass="admin123">Officer (Admin)</button>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-auth-mode="login">Login</button>
+        <button type="button" class="auth-tab" data-auth-mode="register">Register</button>
+      </div>
+      <form id="authForm" class="form-stack">
+        <div id="registerNameGroup" class="hidden">
+          <label>Full Name
+            <input type="text" id="authName" placeholder="e.g., Kabir Mehta" />
+          </label>
+        </div>
+        <label>Email
+          <input type="email" id="authEmail" required placeholder="you@campus.edu" />
+        </label>
+        <label>Password
+          <input type="password" id="authPassword" required placeholder="Min 4 characters" />
+        </label>
+        <button type="submit" class="btn-primary" id="authSubmitBtn">Sign In</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Claim Modal -->
+  <div id="claimModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="claimModalTitle">Submit Ownership Claim</h3>
+        <button type="button" class="icon-close" data-close="claimModal" aria-label="Close">&times;</button>
+      </div>
+      <div id="claimItemPreview" class="preview-box"></div>
+      <form id="claimForm" class="form-stack">
+        <input type="hidden" id="claimItemId" />
+        <input type="hidden" id="claimMatchId" />
+        <label>Proof of Ownership
+          <textarea id="claimProof" rows="3" required placeholder="Describe a hidden detail (stickers, contents, serial digits, scratches) to verify ownership..."></textarea>
+        </label>
+        <button type="submit" class="btn-primary">Submit Claim</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manual Match Modal -->
+  <div id="manualMatchModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="manualMatchTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="manualMatchTitle">Link Lost &amp; Found Items</h3>
+        <button type="button" class="icon-close" data-close="manualMatchModal" aria-label="Close">&times;</button>
+      </div>
+      <form id="manualMatchForm" class="form-stack">
+        <label>Lost Item
+          <select id="manualLostSelect" required></select>
+        </label>
+        <label>Found Item
+          <select id="manualFoundSelect" required></select>
+        </label>
+        <button type="submit" class="btn-primary">Confirm Match</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
